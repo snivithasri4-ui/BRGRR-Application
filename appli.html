@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    :root{
+  --accent:#ff7043;
+  --muted:#666;
+  --card:#fff;
+  --radius:12px;
+  --maxw:980px;
+}
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:#1b2330;
+  color:#e9eef6;
+  padding:24px;
+  display:flex;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.app{
+  width:100%;
+  max-width:var(--maxw);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:16px;
+  box-shadow:0 8px 30px rgba(2,6,23,0.7);
+  padding:20px;
+  gap:18px;
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  align-items:start;
+}
+
+header{
+  grid-column:1/-1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+h1{font-size:20px;margin:0}
+.sub{color:var(--muted);font-size:13px}
+
+/* Left column */
+.panel{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+#toppings button{
+  margin:6px 6px 6px 0;
+  padding:10px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(90deg,#1b2330, #14202a);
+  color:#eaf0ff;
+  transition:transform .12s ease, box-shadow .12s ease;
+  box-shadow:0 3px 8px rgba(0,0,0,0.35);
+}
+#toppings button:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.5)}
+.small{font-size:13px; color:var(--muted); font-weight:500}
+
+/* Right column */
+main{
+  padding-left:18px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+ul{
+  list-style:none;
+  padding-left:0;
+  margin:0;
+}
+#burger-list li{
+  background:rgba(255,255,255,0.03);
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  animation:fadeIn .15s ease;
+}
+.price{
+  font-weight:800;
+  font-size:18px;
+  color:#fff;
+}
+
+button.primary{
+  background:linear-gradient(90deg,var(--accent), #ff5722);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+button.ghost{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+button[disabled]{ opacity:0.45; cursor:not-allowed; transform:none }
+
+.feedback{
+  margin-top:6px;
+  font-weight:700;
+}
+.feedback.error{ color:#ff6b6b }
+.feedback.ok{ color:#80ffb3 }
+
+.section-title{
+  font-size:15px;
+  margin-bottom:8px;
+  color:#f3f6fb;
+}
+
+.recommendations button{
+  display:block;
+  margin-bottom:8px;
+  width:100%;
+  text-align:left;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+.login-row{
+  display:flex; gap:8px; align-items:center; margin-bottom:8px;
+}
+input, select{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:transparent;
+  color:inherit;
+}
+
+.history li{
+  font-size:14px;
+  margin-bottom:8px;
+  padding:8px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.02);
+}
+
+.checkout{
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.controls{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+}
+
+.meta {
+  font-size:13px;
+  color:var(--muted);
+}
+
+@keyframes fadeIn{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+/* Responsive */
+@media (max-width:880px){
+  .app{ grid-template-columns: 1fr; padding:14px;}
+  main{ padding-left:0}
+}
+
+</style>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BRGRR — Build Your Burger</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" role="application" aria-labelledby="appTitle">
+
+    <header>
+      <div>
+        <h1 id="appTitle">BRGRR — Build Your Burger</h1>
+        <div class="sub">Interactive burger builder • favorites • session orders</div>
+      </div>
+
+      <div style="text-align:right">
+        <div id="welcomeMessage" class="sub">You are not logged in</div>
+        <div class="meta" id="sessionHint">Session storage used for login & order history</div>
+      </div>
+    </header>
+
+    <!-- LEFT column -->
+    <aside>
+      <section class="panel" aria-labelledby="toppingTitle">
+        <div class="section-title" id="toppingTitle">Toppings</div>
+        <div id="toppings" aria-live="polite"></div>
+        <div style="margin-top:8px" class="small">Click a topping to add it to your burger. Click the trash icon on an item to remove it.</div>
+      </section>
+
+      <section class="panel" style="margin-top:12px" aria-labelledby="favTitle">
+        <div class="section-title" id="favTitle">Favorites (Saved Combos)</div>
+        <div style="margin-bottom:8px">
+          <button id="save-fav" class="primary" title="Save current burger as favorite">Save Combo</button>
+        </div>
+        <div id="recommendations" class="recommendations" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" style="margin-top:12px" aria-labelledby="loginTitle">
+        <div class="section-title" id="loginTitle">Login (session)</div>
+        <form id="loginForm">
+          <div class="login-row">
+            <input id="username" placeholder="Enter your name" autocomplete="off">
+            <button id="loginBtn" class="ghost">Login</button>
+          </div>
+        </form>
+        <div style="margin-top:8px" class="section-title">Order History (this tab)</div>
+        <ul id="orderHistory" class="history" aria-live="polite"></ul>
+      </section>
+    </aside>
+
+    <!-- RIGHT column -->
+    <main>
+      <section class="panel" aria-labelledby="buildTitle">
+        <div class="section-title" id="buildTitle">Build Your Burger</div>
+
+        <form id="burger-form">
+          <div class="row">
+            <label for="bun" class="small">Choose a Bun:</label>
+            <select id="bun" required>
+              <option value="">-- Select Bun --</option>
+              <option value="plain">Plain (₹10)</option>
+              <option value="sesame">Sesame (₹15)</option>
+              <option value="gluten-free">Gluten-Free (₹25)</option>
+            </select>
+            <div class="meta">Bun price included in total.</div>
+          </div>
+
+          <div class="feedback" id="form-feedback" aria-live="polite"></div>
+
+          <div style="margin-top:12px">
+            <div class="section-title">Your Burger</div>
+            <ul id="burger-list" aria-live="polite"></ul>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <div>Total Price: <span class="price">₹<span id="price">0</span></span></div>
+            <div class="controls" style="margin-left:auto">
+              <button type="button" id="place-order" class="primary">Place Order</button>
+              <button type="button" id="checkout-btn" class="ghost">View Checkout</button>
+              <button type="button" id="clear-burger" class="ghost">Clear</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="checkout" id="checkout" aria-hidden="true" style="display:none">
+          <div class="section-title">Checkout Summary</div>
+          <div id="checkout-body" class="meta"></div>
+          <div style="margin-top:10px" class="controls">
+            <button id="confirm-order" class="primary">Confirm Order</button>
+            <button id="close-checkout" class="ghost">Close</button>
+          </div>
+          <div id="checkout-feedback" class="feedback" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:12px" aria-labelledby="tipsTitle">
+        <div class="section-title" id="tipsTitle">Tips & Testing</div>
+        <ul>
+          <li class="meta">Add Cheese(₹20) + Bacon(₹30) with Sesame bun(₹15) → total ₹65</li>
+          <li class="meta">Saved favorites persist across tabs (localStorage) — orders stay only in this tab (sessionStorage).</li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
+
+ 
+</body>
+<script>
+    // BRGRR app logic (Parts I - V)
+// Save this file as js/script.js
+
+(function(){
+  // ---------- Data ----------
+  const toppings = [
+    { name: "Cheese", price: 20 },
+    { name: "Bacon", price: 30 },
+    { name: "Lettuce", price: 10 },
+    { name: "Tomato", price: 12 },
+    { name: "Onion", price: 8 },
+    { name: "Pickles", price: 6 },
+    { name: "Mayo", price: 5 },
+    { name: "BBQ Sauce", price: 10 }
+  ];
+
+  const bunPrices = { plain: 10, sesame: 15, "gluten-free": 25 };
+
+  // ---------- Elements ----------
+  const toppingsArea = document.getElementById('toppings');
+  const burgerList = document.getElementById('burger-list');
+  const priceSpan = document.getElementById('price');
+  const saveFavBtn = document.getElementById('save-fav');
+  const recommendations = document.getElementById('recommendations');
+  const loginForm = document.getElementById('loginForm');
+  const usernameInput = document.getElementById('username');
+  const welcomeMessage = document.getElementById('welcomeMessage');
+  const orderHistoryEl = document.getElementById('orderHistory');
+  const formFeedback = document.getElementById('form-feedback');
+  const bunSelect = document.getElementById('bun');
+  const placeOrderBtn = document.getElementById('place-order');
+  const clearBurgerBtn = document.getElementById('clear-burger');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const checkoutSection = document.getElementById('checkout');
+  const checkoutBody = document.getElementById('checkout-body');
+  const confirmOrderBtn = document.getElementById('confirm-order');
+  const closeCheckoutBtn = document.getElementById('close-checkout');
+  const checkoutFeedback = document.getElementById('checkout-feedback');
+
+  // ---------- State ----------
+  let currentToppings = []; // array of {name,price}
+  let totalPrice = 0;
+  let orders = JSON.parse(sessionStorage.getItem('brgrr_orders')) || [];
+  const FAVORITES_KEY = 'brgrr_favorites';
+
+  // ---------- Utilities ----------
+  const saveOrdersToSession = () => {
+    sessionStorage.setItem('brgrr_orders', JSON.stringify(orders));
+  };
+
+  const saveFavoritesToStorage = (arr) => {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(arr));
+  };
+  const readFavorites = () => JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+
+  const updatePriceUI = () => {
+    priceSpan.textContent = totalPrice;
+  };
+
+  // ---------- Render toppings buttons ----------
+  function renderToppingButtons(){
+    toppingsArea.innerHTML = '';
+    toppings.forEach(t => {
+      const btn = document.createElement('button');
+      btn.textContent = `${t.name} (₹${t.price})`;
+      btn.title = 'Add ' + t.name;
+      btn.addEventListener('click', () => addTopping(t));
+      toppingsArea.appendChild(btn);
+    });
+  }
+
+  // ---------- Add / Remove topping ----------
+  function addTopping(topping){
+    currentToppings.push(topping);
+    recalcTotalIncludingBun();
+    renderBurgerList();
+    updatePriceUI();
+  }
+
+  function removeTopping(index){
+    const removed = currentToppings.splice(index,1)[0];
+    if(removed){
+      recalcTotalIncludingBun();
+      renderBurgerList();
+      updatePriceUI();
+    }
+  }
+
+  function renderBurgerList(){
+    burgerList.innerHTML = '';
+    currentToppings.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.textContent = `${t.name} — ₹${t.price}`;
+      const rem = document.createElement('button');
+      rem.className = 'ghost';
+      rem.title = 'Remove';
+      rem.innerHTML = '🗑';
+      rem.style.marginLeft = '8px';
+      rem.addEventListener('click', ()=> removeTopping(i));
+      li.appendChild(rem);
+      burgerList.appendChild(li);
+    });
+  }
+
+  // ---------- Favorites: save & show ----------
+  function saveFavorite(){
+    if(currentToppings.length === 0){
+      alert('Add some toppings before saving a favorite.');
+      return;
+    }
+    const bun = bunSelect.value;
+    const combo = {
+      toppings: currentToppings.map(t => t.name),
+      price: totalPrice,
+      bun: bun || ''
+    };
+    const favs = readFavorites();
+    favs.push(combo);
+    saveFavoritesToStorage(favs);
+    showRecommendations();
+    saveFavBtn.textContent = 'Saved!';
+    setTimeout(()=> saveFavBtn.textContent = 'Save Combo', 900);
+  }
+
+  function showRecommendations(){
+    const favs = readFavorites();
+    recommendations.innerHTML = '';
+    if(favs.length === 0){
+      recommendations.innerHTML = '<div class="small meta">No saved combos yet. Save one!</div>';
+      return;
+    }
+    favs.slice().reverse().forEach((combo, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = `${combo.toppings.join(' + ')} ${combo.bun ? ' • ' + combo.bun : '' } (₹${combo.price})`;
+      btn.addEventListener('click', ()=> loadCombo(combo));
+      recommendations.appendChild(btn);
+    });
+  }
+
+  // ---------- Load saved combo ----------
+  function loadCombo(combo){
+    currentToppings = combo.toppings.map(name => {
+      const t = toppings.find(tt => tt.name === name);
+      return t ? {...t} : {name, price: 0};
+    });
+    totalPrice = combo.price || currentToppings.reduce((s,i)=> s + (i.price||0), 0);
+    if(combo.bun) bunSelect.value = combo.bun;
+    renderBurgerList();
+    updatePriceUI();
+    formFeedback.className = 'feedback ok';
+    formFeedback.textContent = 'Rebuilt saved combo!';
+    setTimeout(()=> formFeedback.textContent = '', 1400);
+  }
+
+  // ---------- Login simulation (sessionStorage) ----------
+  function setUsername(name){
+    if(!name) return;
+    sessionStorage.setItem('brgrr_username', name);
+    welcomeMessage.textContent = `Welcome back, ${name}!`;
+    usernameInput.value = '';
+    renderOrders();
+  }
+
+  function loadSessionUser(){
+    const u = sessionStorage.getItem('brgrr_username');
+    if(u){ welcomeMessage.textContent = `Welcome back, ${u}!`; }
+    else { welcomeMessage.textContent = 'You are not logged in'; }
+  }
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = usernameInput.value.trim();
+    if(!name){ usernameInput.focus(); return; }
+    setUsername(name);
+  });
+
+  // ---------- Order handling ----------
+  function placeOrder(){
+    if(!bunSelect.value){
+      formFeedback.className = 'feedback error';
+      formFeedback.textContent = 'Please select a bun before placing an order!';
+      return;
+    }
+    if(currentToppings.length === 0){
+      formFeedback.className = 'feedback error';
+      formFeedback.textContent = 'Please add at least one topping!';
+      return;
+    }
+    const username = sessionStorage.getItem('brgrr_username') || 'Guest';
+    const order = {
+      bun: bunSelect.value,
+      toppings: currentToppings.map(t => t.name),
+      price: totalPrice,
+      when: new Date().toISOString(),
+      by: username
+    };
+    orders.push(order);
+    saveOrdersToSession();
+    renderOrders();
+    formFeedback.className = 'feedback ok';
+    formFeedback.textContent = 'Order placed in this session!';
+    // clear current burger while keeping bun for convenience
+    currentToppings = [];
+    totalPrice = bunPrices[bunSelect.value] || 0;
+    renderBurgerList();
+    updatePriceUI();
+    setTimeout(()=> formFeedback.textContent = '', 1400);
+  }
+
+  function renderOrders(){
+    orderHistoryEl.innerHTML = '';
+    if(orders.length === 0){
+      orderHistoryEl.innerHTML = '<div class="meta">No orders placed in this tab yet.</div>';
+      return;
+    }
+    orders.slice().reverse().forEach((o, i) => {
+      const li = document.createElement('li');
+      const time = new Date(o.when).toLocaleString();
+      li.textContent = `${o.toppings.join(', ')} • ${o.bun || 'no bun'} — ₹${o.price} (${time})`;
+      orderHistoryEl.appendChild(li);
+    });
+  }
+
+  // ---------- Clear burger ----------
+  function clearBurger(){
+    currentToppings = [];
+    totalPrice = 0;
+    bunSelect.value = '';
+    renderBurgerList();
+    updatePriceUI();
+    formFeedback.className = 'feedback';
+    formFeedback.textContent = 'Cleared current burger.';
+    setTimeout(()=> formFeedback.textContent = '', 900);
+  }
+
+  // ---------- Bun real-time feedback ----------
+  bunSelect.addEventListener('change', function(){
+    if(bunSelect.value === ''){
+      formFeedback.className = 'feedback error';
+      formFeedback.textContent = "Bun type is required.";
+    } else {
+      formFeedback.className = 'feedback ok';
+      formFeedback.textContent = "Looks good!";
+    }
+    recalcTotalIncludingBun();
+    setTimeout(()=> formFeedback.textContent = '', 900);
+  });
+
+  function recalcTotalIncludingBun(){
+    const bunPrice = bunPrices[bunSelect.value] || 0;
+    const toppingsSum = currentToppings.reduce((s,t)=> s + (t.price || 0), 0);
+    totalPrice = toppingsSum + bunPrice;
+    updatePriceUI();
+  }
+
+  // ---------- Checkout flow ----------
+  checkoutBtn.addEventListener('click', function(){
+    if(!bunSelect.value){
+      formFeedback.className = 'feedback error';
+      formFeedback.textContent = 'Select bun to view checkout.';
+      return;
+    }
+    checkoutSection.style.display = 'block';
+    checkoutSection.setAttribute('aria-hidden','false');
+    const bunPrice = bunPrices[bunSelect.value] || 0;
+    const items = currentToppings.map(t => `<li>${t.name} — ₹${t.price}</li>`).join('');
+    checkoutBody.innerHTML = `
+      <div class="meta">Bun: <strong>${bunSelect.value}</strong> — ₹${bunPrice}</div>
+      <div style="margin-top:8px"><strong>Toppings:</strong></div>
+      <ul style="margin-top:6px">${items || '<li class="meta">— No toppings —</li>'}</ul>
+      <div style="margin-top:8px" class="meta">Subtotal: ₹${totalPrice}</div>
+    `;
+    checkoutFeedback.textContent = '';
+  });
+
+  closeCheckoutBtn.addEventListener('click', ()=>{
+    checkoutSection.style.display = 'none';
+    checkoutSection.setAttribute('aria-hidden','true');
+  });
+
+  confirmOrderBtn.addEventListener('click', ()=>{
+    placeOrder();
+    checkoutFeedback.className = 'feedback ok';
+    checkoutFeedback.textContent = 'Confirmed — added to session order history.';
+    setTimeout(()=> {
+      checkoutSection.style.display = 'none';
+      checkoutSection.setAttribute('aria-hidden','true');
+      checkoutFeedback.textContent = '';
+    }, 1000);
+  });
+
+  // ---------- Event bindings ----------
+  saveFavBtn.addEventListener('click', saveFavorite);
+  placeOrderBtn.addEventListener('click', placeOrder);
+  clearBurgerBtn.addEventListener('click', clearBurger);
+
+  // ---------- Init ----------
+  function init(){
+    renderToppingButtons();
+    showRecommendations();
+    loadSessionUser();
+    renderOrders();
+    updatePriceUI();
+    if(orders.length > 0 && !sessionStorage.getItem('brgrr_username')){
+      welcomeMessage.textContent = 'You have orders in this tab — log in to attach a name.';
+    }
+  }
+  init();
+
+  // Accessibility: keyboard add for toppings
+  toppingsArea.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.tagName === 'BUTTON'){
+      e.target.click();
+    }
+  });
+
+})();
+
+</script>
+</html>
+
+</body>
+</html>
